@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management Dashboard (CRUD)</title>
+    <link rel="stylesheet" href="p.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Product Management Dashboard</h1>
+
+        <div class="main-layout">
+            <div class="form-container">
+                <h2 id="form-title">Add New Product</h2>
+                <form id="product-form">
+                    <input type="hidden" id="edit-id">
+                    
+                    <div class="form-group">
+                        <label for="product-title-input">Product Title *</label>
+                        <input type="text" id="product-title-input" class="form-control" required placeholder="e.g., Wireless Mouse">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-price-input">Price ($) *</label>
+                        <input type="number" id="product-price-input" class="form-control" step="0.01" required placeholder="0.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-image-input">Image URL</label>
+                        <input type="url" id="product-image-input" class="form-control" placeholder="https://example.com/image.jpg">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-category-input">Category</label>
+                        <select id="product-category-input" class="form-control">
+                            <option value="Electronics">Electronics</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Home & Kitchen">Home & Kitchen</option>
+                            <option value="Books">Books</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn-primary">Add Product</button>
+                </form>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="controls-panel">
+                    <div class="search-box">
+                        <input type="text" id="search-input" class="form-control" placeholder="Search by title...">
+                    </div>
+                    <div class="filter-box">
+                        <select id="filter-category" class="form-control">
+                            <option value="All">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Home & Kitchen">Home & Kitchen</option>
+                            <option value="Books">Books</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="sort-box">
+                        <select id="sort-price" class="form-control">
+                            <option value="default">Sort by Price</option>
+                            <option value="low-high">Price: Low to High</option>
+                            <option value="high-low">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="products-container">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
